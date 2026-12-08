@@ -1,0 +1,10 @@
+Split,Method,Acc (%),Macro-F1,Bal-Acc (%),Common Rec (%),Minority Rec (%)
+seen_test,bioclip_zero_shot,8.15,0.0587,10.03,8.12,12.70
+seen_test,bioclip_linear_baseline,55.66 ± 0.34,0.4098 ± 0.0098,40.49 ± 1.47,52.49 ± 0.55,23.70 ± 4.30
+seen_test,bioclip_linear_weighted,51.83 ± 0.27,0.4175 ± 0.0038,48.53 ± 0.63,48.78 ± 0.44,48.17 ± 2.08
+unseen_test,bioclip_zero_shot,13.11,0.0655,10.55,10.16,6.88
+unseen_test,bioclip_linear_baseline,29.85 ± 1.18,0.1505 ± 0.0025,20.11 ± 0.45,28.14 ± 0.66,0.82 ± 0.08
+unseen_test,bioclip_linear_weighted,23.10 ± 0.47,0.1400 ± 0.0040,18.79 ± 0.58,23.06 ± 0.81,5.31 ± 0.25
+ena24_ood,bioclip_zero_shot,32.22,0.3060,31.17,36.86,19.78
+ena24_ood,bioclip_linear_baseline,17.98 ± 0.33,0.1645 ± 0.0035,22.72 ± 0.55,25.72 ± 0.43,16.73 ± 0.82
+ena24_ood,bioclip_linear_weighted,22.17 ± 0.21,0.1973 ± 0.0028,28.13 ± 0.58,23.91 ± 0.53,36.58 ± 2.06

@@ -1,0 +1,20 @@
+# Virtual environment & Python cache
+.venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+
+# Raw & cropped image datasets (too large for GitHub)
+data/
+*.zip
+*.tar.gz
+*.jpg
+*.jpeg
+*.png
+
+# Keep summary plots/CSVs in outputs/, ignore heavy model weights & raw predictions
+outputs/**/best_model.pt
+outputs/**/preds_*.csv
+!outputs/reports/*.png
+!outputs/reports/*.csv
+!outputs/bioclip_comparison/*.csv

@@ -1,0 +1,40 @@
+# Central experiment configuration: held strictly fixed across all 5 conditions.
+experiment:
+  name: "cct20_longtail_study"
+  seeds: [42, 123, 456]          # Use 3-5 seeds, e.g., [42, 123, 456, 789, 1024]
+  output_dir: "outputs"
+
+model:
+  backbone: "resnet18"           # Options: "resnet18", "efficientnet_b0"
+  pretrained: true
+  dropout: 0.0
+
+data:
+  metadata_dir: "data/processed/metadata"
+  image_size: 224
+  num_workers: 0
+  batch_size: 64
+  # Classes with <= minority_threshold training samples (after capping) are treated as minority
+  minority_threshold: 200
+  # Cap common classes in training set for laptop feasibility (minority classes kept 100%)
+  max_train_per_class: 2500
+  # Minimum test images required to retain a rare class (flags badger/fox if below)
+  min_test_samples: 10
+
+training:
+  epochs: 20
+  optimizer: "adamw"
+  lr: 3.0e-4
+  weight_decay: 1.0e-4
+  scheduler: "cosine"            # CosineAnnealingLR
+  early_stopping_patience: 6
+  selection_metric: "macro_f1"   # Checkpoint selection on seen-location validation set
+  # Note: For class_weighted condition, weights are inverse frequency normalized to mean=1.0
+  class_weight_power: 1.0        # 1.0 = standard inverse frequency (N / (K * n_c))
+
+conditions:
+  - "baseline"
+  - "class_weighted"
+  - "oversampling"
+  - "oversampling_targeted_aug"
+  - "strong_aug_control"
